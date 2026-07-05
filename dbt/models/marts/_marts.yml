@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: dim_users
+    description: One row per user with activation (P1/P4) and automations-adoption (P2) flags.
+    columns:
+      - name: user_id
+        tests: [unique, not_null]
+      - name: account_id
+        tests: [not_null]
+
+  - name: dim_accounts
+    description: One row per account with churn, activation share, automations adoption (P2), and current plan state.
+    columns:
+      - name: account_id
+        tests: [unique, not_null]
+
+  - name: fct_onboarding_funnel
+    description: One row per user per reached onboarding step (P4).
+    columns:
+      - name: user_id
+        tests: [not_null]
+      - name: step_name
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['signed_up', 'created_workspace', 'completed_setup', 'connected_integration', 'created_first_project']
+
+  - name: fct_monthly_account_health
+    description: One row per account per active month — MAU, seats, MRR, seat utilisation, and expansion-qualified streak (P3).
+    columns:
+      - name: account_id
+        tests: [not_null]
+      - name: month
+        tests: [not_null]

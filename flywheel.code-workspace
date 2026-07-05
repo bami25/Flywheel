@@ -1,0 +1,28 @@
+{
+	"folders": [
+		{
+			"name": "brand",
+			"path": "../brand"
+		},
+		{
+			"name": "flywheel",
+			"path": "."
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"dbt/**/*.sql": "jinja-sql"
+		},
+		"files.exclude": {
+			"**/.git": true,
+			"**/.svn": true,
+			"**/.hg": true,
+			"**/.DS_Store": true,
+			"**/Thumbs.db": true,
+			"**/.retool_types/**": true,
+			"**/*tsconfig.json": true,
+			".cache": true,
+			"retool.config.json": true
+		}
+	}
+}

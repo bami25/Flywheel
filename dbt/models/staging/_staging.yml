@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_accounts
+    columns:
+      - name: account_id
+        tests: [unique, not_null]
+
+  - name: stg_users
+    columns:
+      - name: user_id
+        tests: [unique, not_null]
+      - name: account_id
+        tests: [not_null]
+
+  - name: stg_events
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+      - name: user_id
+        tests: [not_null]
+
+  - name: stg_subscription_events
+    columns:
+      - name: subscription_event_id
+        tests: [unique, not_null]
+      - name: account_id
+        tests: [not_null]
+
+  - name: stg_support_tickets
+    columns:
+      - name: ticket_id
+        tests: [unique, not_null]

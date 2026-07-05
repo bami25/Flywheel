@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(env)",
+      "Bash(pip install *)",
+      "Bash(python3 -c ' *)",
+      "Bash(export FLYWHEEL_LLM_MODEL=\"claude-sonnet-5\")",
+      "Bash(pkill -f \"streamlit run\")",
+      "Bash(nohup streamlit run app/app.py --server.headless true --server.port 8501)",
+      "Read(//private/tmp/**)",
+      "Bash(nohup streamlit run app/app.py --server.headless true --server.port 8501 > /tmp/streamlit.log 2>&1 & *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:8501)"
+    ],
+    "additionalDirectories": [
+      "/private/tmp"
+    ]
+  }
+}
